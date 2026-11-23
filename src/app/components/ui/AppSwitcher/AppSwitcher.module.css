@@ -5,6 +5,8 @@
   background: none;
   cursor: pointer;
   color: var(--nhexa-desktop-icon);
+  /* A little under the other icons: the hexagon nodes fill their box more. */
+  font-size: 0.9rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,8 +19,3 @@
   color: var(--nhexa-desktop-icon-hover);
 }
 
-/* A little under the other icons: the hexagon nodes fill their box more. */
-.icon {
-  width: 0.9rem;
-  height: 0.9rem;
-}

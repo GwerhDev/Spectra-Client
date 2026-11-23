@@ -1,4 +1,5 @@
-import { Icon } from '../Icon';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faHexagonNodes } from '@fortawesome/free-solid-svg-icons';
 import styles from './AppSwitcher.module.css';
 
 interface AppSwitcherProps {
@@ -17,7 +18,7 @@ export function AppSwitcher({ onClick }: AppSwitcherProps) {
       aria-label="Nhexa apps"
       data-testid="app-switcher-trigger"
     >
-      <Icon name="hexagonNodes" className={styles.icon} />
+      <FontAwesomeIcon icon={faHexagonNodes} data-testid="app-switcher-apps-icon" />
     </button>
   );
 }

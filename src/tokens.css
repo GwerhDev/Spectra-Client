@@ -9,6 +9,9 @@
 @import '@fontsource/geist/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/ubuntu/400.css';
+@import '@fontsource/ubuntu/500.css';
+@import '@fontsource/ubuntu/700.css';
 
 :root {
   /* Backgrounds */
@@ -39,6 +42,20 @@
   /* Typography */
   --font-sans: 'Geist', -apple-system, 'SF Pro Display', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  /* The shell's own (its menu, as in Spellcast and StreamBy); the pages keep the two above. */
+  --font-ui: 'Ubuntu', -apple-system, system-ui, sans-serif;
+
+  /* The app's window, as Nhexa's other apps frame theirs: inset from the screen's edges, its
+     corners rounded; its menu on the shell's surface, its items in their gray. */
+  --window-inset: 8px;
+  --window-radius: 10px;
+  --menu-surface: #2b2a2e;
+  /* Where the routes render: the window's own background, as Spellcast's. */
+  --viewer-background: #3f4147;
+  --menu-border: rgba(255, 255, 255, 0.07);
+  --menu-border-top: rgba(255, 255, 255, 0.14);
+  --menu-text: #adadad;
+  --menu-text-hover: #e4e4e4;
 
   /* ── NHEXA desktop chrome ── shared token names+values across every NHEXA app
      (Spellcast-Client, Spectra-Client, StreamBy-UI): the app launcher ("Desktop"),
@@ -68,6 +85,9 @@
   --nhexa-desktop-glow-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nhexa-desktop-press-duration: 0.12s;
   --nhexa-desktop-focus-ring: 3px;
+  /* A hexagon button's end (the active menu item's tip, as in Spellcast's menu): the desktop
+     hexagon's rounded corners, its tip half as deep; as wide as 0.3464 of its height. */
+  --nhexa-hex-cap-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 86.6'%3E%3Cpolygon points='24,43.3 14,5.2 -270,5.2 -270,81.41 14,81.41' fill='black' stroke='black' stroke-width='10.39' stroke-linejoin='round'/%3E%3C/svg%3E");
   /* The header's icons (search, notifications, apps...): one gray, one size, one gap, in
      every app's header. */
   --nhexa-desktop-icon: #adadad;
