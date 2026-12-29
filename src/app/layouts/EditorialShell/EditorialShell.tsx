@@ -63,7 +63,7 @@ export function EditorialShell() {
         className={styles.body}
         data-minimized={minimized}
         onClick={minimized ? () => dispatch(setMinimized(false)) : undefined}
-        animate={minimized ? { scale: 0.52, y: '-8%', borderRadius: 16 } : { scale: 1, y: 0, borderRadius: 10 }}
+        animate={minimized ? { scale: 0.52, y: '-8%', borderRadius: 16 } : { scale: 1, y: 0, borderRadius: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 30 }}
         style={{ transformOrigin: 'center' }}
       >

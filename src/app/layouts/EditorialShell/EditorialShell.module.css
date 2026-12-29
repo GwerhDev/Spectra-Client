@@ -16,14 +16,20 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  /* Inset from the screen's edges, as Nhexa's other apps' windows (not at its top: the header). */
-  padding: 0 var(--window-inset) var(--window-inset);
+  /* The app's own surface, as Spellcast's: the header and the menu sit on it, the page is inset
+     in it (see .main). */
+  background: var(--menu-surface);
+  transition: background-color 0.3s ease;
+}
+
+/* Minimized, the window floats over Nhexa's desktop: the surface goes with the window (see
+   .body below), not around it, so the desktop shows. */
+.window:has(> .body[data-minimized='true']) {
+  background-color: transparent;
 }
 
 /* ── Top header bar (like Spellcast's header-app) ── */
 .header {
-  /* Edge to edge of the screen, out over the window's inset. */
-  margin-inline: calc(-1 * var(--window-inset));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,11 +72,11 @@
   min-height: 0;
   overflow: hidden;
   position: relative;
-  border-radius: var(--window-radius);
 }
 
 .body[data-minimized='true'] {
   cursor: pointer;
+  background: var(--menu-surface);
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
@@ -81,17 +87,13 @@
 }
 
 /* ── Sidebar nav ── */
-/* As Spellcast's menu: on the shell's surface, open (its items an icon and a name in the shell's
-   font) or folded to a rail of icons; the button that folds it at its bottom left. */
+/* As Spellcast's menu: on the app's surface (the window's, no surface of its own), open (its
+   items an icon and a name in the shell's font) or folded to a rail of icons; the button that
+   folds it at its bottom left. */
 .sidebar {
   position: relative;
   flex-shrink: 0;
   overflow: hidden;
-  background: var(--menu-surface);
-  /* The glass's rim, as Spellcast's menu keeps it with or without the glass: brighter at its top. */
-  border: 1px solid var(--menu-border);
-  border-top-color: var(--menu-border-top);
-  border-radius: var(--window-radius) 0 0 var(--window-radius);
   font-family: var(--font-ui);
   transition: width 0.22s ease;
 }
@@ -337,8 +339,10 @@
   flex: 1;
   overflow: auto;
   position: relative;
-  /* Behind every route, as Spellcast's window. */
+  /* The page, inset in the app's surface (the header above it, the menu beside it), as
+     Spellcast's. */
   background: var(--viewer-background);
+  border-top-left-radius: var(--window-radius);
 }
 
 @keyframes pageIn {
@@ -357,30 +361,26 @@
 }
 
 @media (max-width: 1024px) {
-  /* The window reaches the screen's sides and bottom; its top corners stay rounded. */
-  .window {
-    padding: 0;
-  }
-
-  .header {
-    margin-inline: 0;
-  }
-
   .body {
     flex-direction: column;
-    border-radius: var(--window-radius) var(--window-radius) 0 0;
   }
 
   .sidebar {
     display: none;
   }
 
+  /* The page under the header, its top corners rounded; it goes on under the menu's rounded
+     corners (see .mobileNav), the room it keeps for them at its end. */
   .main {
     flex: 1;
     min-height: 0;
+    border-top-right-radius: var(--window-radius);
+    padding-bottom: var(--window-radius);
   }
 
   .mobileNav {
+    position: relative;
+    margin-top: calc(-1 * var(--window-radius));
     flex-shrink: 0;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
