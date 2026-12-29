@@ -45,15 +45,13 @@
   /* The shell's own (its menu, as in Spellcast and StreamBy); the pages keep the two above. */
   --font-ui: 'Ubuntu', -apple-system, system-ui, sans-serif;
 
-  /* The app's window, as Nhexa's other apps frame theirs: inset from the screen's edges, its
-     corners rounded; its menu on the shell's surface, its items in their gray. */
-  --window-inset: 8px;
+  /* The app's window, as Nhexa's other apps frame theirs: one surface (the header and the menu
+     on it, the menu's items in their gray), the page inset in it, its corners rounded. */
   --window-radius: 10px;
   --menu-surface: #2b2a2e;
-  /* Where the routes render: the window's own background, as Spellcast's. */
+  /* The page, inset in the window's surface, as Spellcast's. */
   --viewer-background: #3f4147;
   --menu-border: rgba(255, 255, 255, 0.07);
-  --menu-border-top: rgba(255, 255, 255, 0.14);
   --menu-text: #adadad;
   --menu-text-hover: #e4e4e4;
 
